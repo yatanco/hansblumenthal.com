@@ -1,0 +1,189 @@
+---
+interface Props {
+  lang: 'es' | 'de';
+}
+
+const { lang } = Astro.props;
+
+const year = new Date().getFullYear();
+
+const linksES = [
+  { href: '/es/articulos/',     label: 'Artículos' },
+  { href: '/es/publicaciones/', label: 'Publicaciones' },
+  { href: '/es/temas/',         label: 'Temas' },
+  { href: '/es/biografia/',     label: 'Biografía' },
+  { href: '/es/contacto/',      label: 'Contacto' },
+];
+
+const linksDE = [
+  { href: '/de/artikel/',       label: 'Artikel' },
+  { href: '/de/publikationen/', label: 'Publikationen' },
+  { href: '/de/themen/',        label: 'Themen' },
+  { href: '/de/biografie/',     label: 'Biografie' },
+  { href: '/de/kontakt/',       label: 'Kontakt' },
+];
+
+const links = lang === 'es' ? linksES : linksDE;
+
+const tagline = lang === 'es'
+  ? 'Analista político, constructor de paz y escritor.'
+  : 'Politikanalyst, Friedensstifter und Schriftsteller.';
+
+const copyright = lang === 'es'
+  ? `© ${year} Hans R. Blumenthal. Este sitio es un archivo de referencia.`
+  : `© ${year} Hans R. Blumenthal. Diese Website ist ein Referenzarchiv.`;
+
+const rightsNote = lang === 'es'
+  ? 'Los artículos enlazan a sus publicaciones originales. Los derechos corresponden a cada publicación.'
+  : 'Artikel verlinken auf ihre Originalveröffentlichungen. Die Rechte liegen bei den jeweiligen Verlagen.';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a href={lang === 'es' ? '/es/' : '/de/'} class="site-footer__name">
+          Hans R. Blumenthal
+        </a>
+        <p class="site-footer__tagline">{tagline}</p>
+      </div>
+      <nav class="site-footer__nav" aria-label={lang === 'es' ? 'Pie de página' : 'Fußzeilen-Navigation'}>
+        <ul>
+          {links.map(({ href, label }) => (
+            <li><a href={href}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="site-footer__lang">
+        <a href="/es/" hreflang="es" class:list={[{ 'is-current': lang === 'es' }]}>Español</a>
+        <span aria-hidden="true">·</span>
+        <a href="/de/" hreflang="de" class:list={[{ 'is-current': lang === 'de' }]}>Deutsch</a>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>{copyright}</p>
+      <p class="site-footer__rights">{rightsNote}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-12) var(--space-8);
+    margin-top: var(--space-16);
+    background: var(--color-bg);
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-border-light);
+    align-items: start;
+  }
+
+  .site-footer__name {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    display: block;
+    margin-bottom: var(--space-2);
+  }
+
+  .site-footer__name:hover { color: var(--color-accent); }
+
+  .site-footer__tagline {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    max-width: none;
+  }
+
+  .site-footer__nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: flex-end;
+  }
+
+  .site-footer__nav a {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .site-footer__nav a:hover { color: var(--color-accent); }
+
+  .site-footer__lang {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .site-footer__lang a {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__lang a.is-current,
+  .site-footer__lang a:hover {
+    color: var(--color-accent);
+  }
+
+  .site-footer__lang span {
+    color: var(--color-border);
+    font-size: 0.75rem;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .site-footer__bottom p {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    max-width: none;
+  }
+
+  .site-footer__rights {
+    text-align: right;
+  }
+
+  @media (max-width: 720px) {
+    .site-footer__top {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .site-footer__nav ul {
+      align-items: flex-start;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--space-3) var(--space-5);
+    }
+
+    .site-footer__lang {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .site-footer__bottom {
+      flex-direction: column;
+    }
+
+    .site-footer__rights {
+      text-align: left;
+    }
+  }
+</style>

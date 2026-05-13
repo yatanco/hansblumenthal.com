@@ -1,0 +1,54 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang: 'es' | 'de';
+  canonicalURL?: string;
+  alternateES?: string;
+  alternateDE?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+}
+
+const {
+  title,
+  description = 'Hans R. Blumenthal — Analista político, constructor de paz y escritor sobre Colombia, Alemania, Europa y relaciones internacionales.',
+  lang,
+  canonicalURL,
+  alternateES,
+  alternateDE,
+  ogTitle,
+  ogDescription,
+} = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    {alternateES && <link rel="alternate" hreflang="es" href={alternateES} />}
+    {alternateDE && <link rel="alternate" hreflang="de" href={alternateDE} />}
+    {alternateES && <link rel="alternate" hreflang="x-default" href={alternateES} />}
+    <meta property="og:title" content={ogTitle ?? title} />
+    <meta property="og:description" content={ogDescription ?? description} />
+    <meta property="og:type" content="website" />
+    {canonicalURL && <meta property="og:url" content={canonicalURL} />}
+  </head>
+  <body>
+    <Header lang={lang} currentPath={Astro.url.pathname} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  topic: string;
+  lang: 'es' | 'de';
+  linkable?: boolean;
+}
+
+const { topic, lang, linkable = true } = Astro.props;
+
+const slug = topic.toLowerCase()
+  .normalize('NFD')
+  .replace(/[̀-ͯ]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+
+const href = lang === 'es' ? `/es/temas/#${slug}` : `/de/themen/#${slug}`;
+---
+
+{linkable ? (
+  <a href={href} class="topic-tag">{topic}</a>
+) : (
+  <span class="topic-tag">{topic}</span>
+)}
+
+<style>
+  .topic-tag {
+    display: inline-block;
+    padding: 0.2em 0.65em;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-size: 0.73rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+    line-height: 1.4;
+  }
+
+  a.topic-tag:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: rgba(122, 82, 48, 0.04);
+  }
+</style>

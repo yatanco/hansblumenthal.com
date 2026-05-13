@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+
+const publications = (await getCollection('publications'))
+  .sort((a, b) => {
+    const da = a.data.date?.getTime() ?? 0;
+    const db = b.data.date?.getTime() ?? 0;
+    return db - da;
+  });
+
+const siteUrl = 'https://hansblumenthal.com';
+---
+
+<BaseLayout
+  lang="es"
+  title="Publicaciones — Hans R. Blumenthal"
+  description="Informes, libros, artículos académicos y publicaciones institucionales de Hans R. Blumenthal."
+  canonicalURL={`${siteUrl}/es/publicaciones/`}
+  alternateES={`${siteUrl}/es/publicaciones/`}
+  alternateDE={`${siteUrl}/de/publikationen/`}
+>
+  <div class="container container--content section">
+    <header class="page-header">
+      <h1 class="page-header__title">Publicaciones</h1>
+      <p class="page-header__desc">
+        Informes, libros, artículos académicos y documentos institucionales.
+        Las publicaciones en alemán conservan su idioma original.
+      </p>
+    </header>
+
+    <div class="articles-list">
+      {publications.map((pub) => (
+        <PublicationCard
+          title={pub.data.title}
+          date={pub.data.date}
+          publication={pub.data.publication}
+          author_name={pub.data.author_name}
+          language={pub.data.language}
+          topics={pub.data.topics}
+          summary={pub.data.summary}
+          type={pub.data.type}
+          external_url={pub.data.external_url}
+          pdf_url={pub.data.pdf_url}
+          ui_lang="es"
+        />
+      ))}
+    </div>
+
+    {publications.length === 0 && (
+      <p class="empty-state">No hay publicaciones disponibles todavía.</p>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .empty-state {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>

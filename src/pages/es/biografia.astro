@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = 'https://hansblumenthal.com';
+---
+
+<BaseLayout
+  lang="es"
+  title="Biografía — Hans R. Blumenthal"
+  description="Biografía de Hans R. Blumenthal: analista político, constructor de paz y escritor germano-colombiano."
+  canonicalURL={`${siteUrl}/es/biografia/`}
+  alternateES={`${siteUrl}/es/biografia/`}
+  alternateDE={`${siteUrl}/de/biografie/`}
+>
+  <div class="container container--text section">
+    <header class="page-header">
+      <h1 class="page-header__title">Biografía</h1>
+      <p class="page-header__desc">
+        Hans R. Blumenthal — analista político, constructor de paz y escritor germano-colombiano.
+      </p>
+    </header>
+
+    <div class="bio-content">
+      <p class="bio-note">
+        Esta página está en construcción. Las secciones a continuación recogen los temas
+        biográficos principales a completar con materiales de archivo y con la colaboración de Hans R. Blumenthal.
+      </p>
+
+      <section class="bio-section">
+        <h2>Orígenes y formación</h2>
+        <p class="placeholder">
+          [Sección por completar: formación académica, orígenes familiares, primeras influencias intelectuales y políticas.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>Trabajo en Alemania y América Latina</h2>
+        <p class="placeholder">
+          [Sección por completar: inicio de la carrera profesional, primeras misiones en América Latina, contexto político de la época.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>Friedrich-Ebert-Stiftung (FES)</h2>
+        <p>
+          Hans R. Blumenthal trabajó durante décadas para la Friedrich-Ebert-Stiftung (FES), la
+          fundación política asociada al Partido Socialdemócrata alemán. Su trabajo con la FES
+          lo llevó a varios países de América Latina y otras regiones.
+        </p>
+        <p class="placeholder">
+          [Sección por completar: países y períodos específicos — Venezuela (ILDIS), Colombia (FESCOL), Polonia, Marruecos y otros. Publicaciones producidas durante este período.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>Colombia y la construcción de paz</h2>
+        <p>
+          Hans R. Blumenthal ejerció como director de FESCOL (Fundación Friedrich Ebert de Colombia)
+          hasta mayo de 2009. Durante ese período impulsó procesos de diálogo, foros de paz
+          y publicaciones que contribuyeron al debate público sobre el conflicto armado colombiano.
+        </p>
+        <p class="placeholder">
+          [Sección por completar: papel en el proceso de Caguán, relación con actores del conflicto y la sociedad civil, publicaciones clave.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>ILDIS — Venezuela</h2>
+        <p class="placeholder">
+          [Sección por completar: período en el Instituto Latinoamericano de Investigaciones Sociales (ILDIS) en Venezuela, publicaciones académicas y relaciones institucionales.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>Universidad Tecnológica de Bolívar / IDE</h2>
+        <p>
+          Tras su período en FESCOL, Hans R. Blumenthal dirigió el Instituto de Estudios del
+          Desarrollo (IDE) de la Universidad Tecnológica de Bolívar (UTB) en Cartagena.
+        </p>
+        <p class="placeholder">
+          [Sección por completar: período exacto, actividades del IDE, publicaciones e investigaciones.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>Fundación Evolución Caribe</h2>
+        <p>
+          El 15 de diciembre de 2011, Hans R. Blumenthal fundó la Fundación Evolución Caribe
+          con el objetivo de apoyar comunidades afectadas por el conflicto armado en la región
+          Caribe de Colombia. Ha ejercido como Director Ejecutivo de la fundación.
+        </p>
+        <p class="placeholder">
+          [Sección por completar: programas, impacto, colaboraciones y desarrollo institucional de Evolución Caribe.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>Premio Nacional de Paz</h2>
+        <p>
+          Hans R. Blumenthal participó en la creación del Premio Nacional de Paz de Colombia,
+          una distinción que reconoce iniciativas civiles de construcción de paz en el país.
+        </p>
+        <p class="placeholder">
+          [Sección por completar: historia del premio, organizaciones fundadoras, ediciones y premiados destacados.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>Escritura y análisis político</h2>
+        <p>
+          Hans R. Blumenthal escribe análisis de política internacional sobre Europa, Alemania,
+          Colombia, Oriente Medio y relaciones globales. Sus artículos se publican regularmente
+          en <em>Cambio</em>, entre otros medios.
+        </p>
+        <p class="placeholder">
+          [Sección por completar: trayectoria como columnista y analista, medios de publicación, evolución temática.]
+        </p>
+      </section>
+
+      <section class="bio-section">
+        <h2>Idiomas y regiones</h2>
+        <p>
+          Hans R. Blumenthal trabaja y publica en español y alemán. Ha publicado también en inglés.
+          Su obra abarca Colombia, Alemania, Venezuela, América Latina, Europa, Oriente Medio y
+          el orden internacional.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .bio-note {
+    background: #f0ebe3;
+    border-left: 3px solid var(--color-accent);
+    padding: var(--space-4) var(--space-5);
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    border-radius: 0 2px 2px 0;
+    margin-bottom: var(--space-10);
+    max-width: none;
+  }
+
+  .bio-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .bio-section {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .bio-section:last-child {
+    border-bottom: none;
+  }
+
+  .bio-section h2 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+
+  .bio-section p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+  }
+
+  .bio-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .placeholder {
+    color: var(--color-text-muted) !important;
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,276 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allArticles = await getCollection('articles');
+const allPublications = await getCollection('publications');
+
+interface TopicDef {
+  id: string;
+  label: string;
+  description: string;
+  keywords: string[];
+}
+
+const topics: TopicDef[] = [
+  {
+    id: 'kolumbien',
+    label: 'Kolumbien',
+    description: 'Analysen zu Politik, Konflikt, Frieden und Entwicklung in Kolumbien. Umfasst die Arbeit mit der Friedrich-Ebert-Stiftung / FESCOL und der Fundación Evolución Caribe.',
+    keywords: ['colombia', 'colombian', 'colombiano', 'kolumbien'],
+  },
+  {
+    id: 'deutschland',
+    label: 'Deutschland',
+    description: 'Die Verbindung von Hans R. Blumenthal zu Deutschland und seine Arbeit für die Friedrich-Ebert-Stiftung (FES) in verschiedenen Ländern.',
+    keywords: ['alemania', 'deutschland', 'german', 'fes', 'friedrich-ebert'],
+  },
+  {
+    id: 'europa',
+    label: 'Europa',
+    description: 'Texte über die politische, wirtschaftliche und institutionelle Lage Europas und seine strukturellen Herausforderungen.',
+    keywords: ['europa', 'europe', 'european'],
+  },
+  {
+    id: 'demokratie',
+    label: 'Demokratie',
+    description: 'Analysen zu Demokratie, Institutionen, Rechtsstaatlichkeit und den Herausforderungen personalistischer Macht.',
+    keywords: ['democracia', 'democracy', 'instituciones', 'neopatrimonial', 'demokratie'],
+  },
+  {
+    id: 'frieden',
+    label: 'Frieden und Nachkonflikt',
+    description: 'Friedensarbeit, Nachkonflikt und Bürgerbeteiligung. Umfasst den Nationalen Friedenspreis und Evolución Caribe.',
+    keywords: ['paz', 'peace', 'posconflicto', 'post-conflict', 'peacebuilding', 'conflicto', 'frieden'],
+  },
+  {
+    id: 'internationale-beziehungen',
+    label: 'Internationale Beziehungen',
+    description: 'Geopolitische Analysen zur Weltordnung, Diplomatie und den Beziehungen zwischen Mächten.',
+    keywords: ['relaciones internacionales', 'geopolítica', 'geopolitics', 'multilateralismo', 'orden internacional', 'diplomacia'],
+  },
+  {
+    id: 'lateinamerika',
+    label: 'Lateinamerika',
+    description: 'Studien und Analysen zu Politik, Wirtschaft und Entwicklung in Lateinamerika. Umfasst die Zeit beim ILDIS in Venezuela.',
+    keywords: ['america latina', 'latin america', 'latinoamérica', 'venezuela', 'ildis'],
+  },
+  {
+    id: 'vereinigte-staaten',
+    label: 'Vereinigte Staaten',
+    description: 'Analysen zur Außen- und Innenpolitik der USA und ihrer globalen Auswirkungen.',
+    keywords: ['estados unidos', 'united states', 'trump', 'usa', 'us '],
+  },
+  {
+    id: 'naher-osten',
+    label: 'Naher Osten',
+    description: 'Analysen zu Konflikten, Machtstrukturen und Geopolitik im Nahen Osten.',
+    keywords: ['israel', 'irán', 'iran', 'medio oriente', 'middle east', 'oriente medio'],
+  },
+  {
+    id: 'vereinte-nationen',
+    label: 'Vereinte Nationen und Multilateralismus',
+    description: 'Texte über das multilaterale System, die Vereinten Nationen und die internationale Ordnung.',
+    keywords: ['naciones unidas', 'united nations', 'multilateralismo', 'multilateralism'],
+  },
+  {
+    id: 'fes-fescol',
+    label: 'Friedrich-Ebert-Stiftung / FES',
+    description: 'Publikationen und Berichte aus der Zeit von Hans R. Blumenthal bei der Friedrich-Ebert-Stiftung und FESCOL.',
+    keywords: ['fes', 'friedrich-ebert', 'fescol'],
+  },
+  {
+    id: 'evolucion-caribe',
+    label: 'Evolución Caribe',
+    description: 'Arbeit mit der Fundación Evolución Caribe, 2011 gegründet zur Unterstützung vom Konflikt betroffener Gemeinschaften in der karibischen Region Kolumbiens.',
+    keywords: ['evolución caribe', 'evolucion caribe', 'evolución colombia'],
+  },
+  {
+    id: 'nationaler-friedenspreis',
+    label: 'Nationaler Friedenspreis',
+    description: 'Die Entstehung und das Vermächtnis des Nationalen Friedenspreises Kolumbiens, einer von Hans R. Blumenthal bei FESCOL initiierten Auszeichnung.',
+    keywords: ['premio nacional de paz', 'premio de paz', 'nationaler friedenspreis'],
+  },
+];
+
+function matchesTopic(topicDef: TopicDef, itemTopics: string[], summary: string, title: string): boolean {
+  const text = [...itemTopics, summary, title].join(' ').toLowerCase();
+  return topicDef.keywords.some(kw => text.includes(kw.toLowerCase()));
+}
+
+const topicsWithContent = topics.map(topicDef => ({
+  ...topicDef,
+  articles: allArticles.filter(a =>
+    matchesTopic(topicDef, a.data.topics, a.data.summary, a.data.title)
+  ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+  publications: allPublications.filter(p =>
+    matchesTopic(topicDef, p.data.topics, p.data.summary, p.data.title)
+  ).sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0)),
+}));
+
+const siteUrl = 'https://hansblumenthal.com';
+---
+
+<BaseLayout
+  lang="de"
+  title="Themen — Hans R. Blumenthal"
+  description="Hauptthemen im Werk von Hans R. Blumenthal: Kolumbien, Europa, Frieden, Demokratie und internationale Beziehungen."
+  canonicalURL={`${siteUrl}/de/themen/`}
+  alternateES={`${siteUrl}/es/temas/`}
+  alternateDE={`${siteUrl}/de/themen/`}
+>
+  <div class="container container--content section">
+    <header class="page-header">
+      <h1 class="page-header__title">Themen</h1>
+      <p class="page-header__desc">
+        Hauptthematische Bereiche im Werk und in der Arbeit von Hans R. Blumenthal.
+      </p>
+    </header>
+
+    <div class="topics-page">
+      {topicsWithContent.map(({ id, label, description, articles, publications }) => {
+        const total = articles.length + publications.length;
+        return (
+          <section id={id} class="topic-section">
+            <div class="topic-section__header">
+              <h2 class="topic-section__title">{label}</h2>
+              {total > 0 && (
+                <span class="topic-section__count">
+                  {total} {total === 1 ? 'Dokument' : 'Dokumente'}
+                </span>
+              )}
+            </div>
+            <p class="topic-section__desc">{description}</p>
+            {(articles.length > 0 || publications.length > 0) && (
+              <ul class="topic-section__items">
+                {articles.map(a => (
+                  <li class="topic-item">
+                    <span class="topic-item__type topic-item__type--article">Artikel</span>
+                    {a.data.external_url ? (
+                      <a href={a.data.external_url} target="_blank" rel="noopener noreferrer" class="topic-item__title">
+                        {a.data.title}
+                      </a>
+                    ) : (
+                      <a href={`/de/artikel/${a.id}/`} class="topic-item__title">{a.data.title}</a>
+                    )}
+                    <span class="topic-item__pub">{a.data.publication}, {a.data.date.getFullYear()}</span>
+                  </li>
+                ))}
+                {publications.map(p => (
+                  <li class="topic-item">
+                    <span class="topic-item__type topic-item__type--pub">Publikation</span>
+                    {p.data.external_url ? (
+                      <a href={p.data.external_url} target="_blank" rel="noopener noreferrer" class="topic-item__title">
+                        {p.data.title}
+                      </a>
+                    ) : (
+                      <span class="topic-item__title">{p.data.title}</span>
+                    )}
+                    <span class="topic-item__pub">{p.data.publication}{p.data.date ? `, ${p.data.date.getFullYear()}` : ''}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .topics-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topic-section {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .topic-section:last-child {
+    border-bottom: none;
+  }
+
+  .topic-section__header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .topic-section__title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  .topic-section__count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    letter-spacing: 0.04em;
+  }
+
+  .topic-section__desc {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    margin-bottom: var(--space-4);
+    max-width: 62ch;
+  }
+
+  .topic-section__items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .topic-item {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: 0.88rem;
+    flex-wrap: wrap;
+  }
+
+  .topic-item__type {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.1em 0.45em;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .topic-item__type--article {
+    background: #ede5d9;
+    color: #7a5230;
+  }
+
+  .topic-item__type--pub {
+    background: #dde4ee;
+    color: #3a5a8c;
+  }
+
+  .topic-item__title {
+    color: var(--color-text);
+    font-family: var(--font-serif);
+    font-size: 1rem;
+  }
+
+  a.topic-item__title:hover {
+    color: var(--color-accent);
+  }
+
+  .topic-item__pub {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+  }
+</style>

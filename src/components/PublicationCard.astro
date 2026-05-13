@@ -1,0 +1,224 @@
+---
+import LanguageBadge from './LanguageBadge.astro';
+import TopicTag from './TopicTag.astro';
+
+interface Props {
+  title: string;
+  date?: Date;
+  publication: string;
+  author_name: string;
+  language: 'es' | 'de' | 'en';
+  topics: string[];
+  summary: string;
+  type: string;
+  external_url?: string;
+  pdf_url?: string;
+  ui_lang: 'es' | 'de';
+}
+
+const {
+  title,
+  date,
+  publication,
+  author_name,
+  language,
+  topics,
+  summary,
+  type,
+  external_url,
+  pdf_url,
+  ui_lang,
+} = Astro.props;
+
+const year = date ? date.getFullYear() : null;
+
+const typeLabels: Record<string, { es: string; de: string }> = {
+  article:            { es: 'Artículo',    de: 'Artikel' },
+  report:             { es: 'Informe',     de: 'Bericht' },
+  'publication/book': { es: 'Publicación', de: 'Publikation' },
+  book:               { es: 'Libro',       de: 'Buch' },
+  interview:          { es: 'Entrevista',  de: 'Interview' },
+  'profile/interview':{ es: 'Perfil',      de: 'Profil' },
+  'media/video':      { es: 'Video',       de: 'Video' },
+};
+
+const typeLabel = typeLabels[type]?.[ui_lang] ?? type;
+
+const readLabel = ui_lang === 'es'
+  ? `Ver en ${publication}`
+  : `Lesen bei ${publication}`;
+
+const pdfLabel = ui_lang === 'es' ? 'Ver PDF' : 'PDF öffnen';
+---
+
+<article class="pub-card">
+  <header class="pub-card__header">
+    <div class="pub-card__meta">
+      <span class="pub-card__pub">{publication}</span>
+      {year && (
+        <>
+          <span class="pub-card__sep" aria-hidden="true">·</span>
+          <span class="pub-card__year">{year}</span>
+        </>
+      )}
+    </div>
+    <div class="pub-card__badges">
+      <LanguageBadge language={language} />
+      <span class="pub-card__type">{typeLabel}</span>
+    </div>
+  </header>
+
+  <h3 class="pub-card__title">
+    {external_url ? (
+      <a href={external_url} target="_blank" rel="noopener noreferrer">{title}</a>
+    ) : title}
+  </h3>
+
+  <p class="pub-card__author">{author_name}</p>
+
+  <p class="pub-card__summary">{summary}</p>
+
+  <footer class="pub-card__footer">
+    {topics.length > 0 && (
+      <div class="topics-cluster">
+        {topics.map((topic) => (
+          <TopicTag topic={topic} lang={ui_lang} />
+        ))}
+      </div>
+    )}
+    <div class="pub-card__links">
+      {external_url && (
+        <a
+          href={external_url}
+          class="btn btn--accent"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {readLabel} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {pdf_url && (
+        <a
+          href={pdf_url}
+          class="btn btn--ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {pdfLabel}
+        </a>
+      )}
+    </div>
+  </footer>
+</article>
+
+<style>
+  .pub-card {
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .pub-card:last-child {
+    border-bottom: none;
+  }
+
+  .pub-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .pub-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.78rem;
+  }
+
+  .pub-card__pub {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--color-accent);
+  }
+
+  .pub-card__sep {
+    color: var(--color-border);
+  }
+
+  .pub-card__year {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .pub-card__badges {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .pub-card__type {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    padding: 0.15em 0.5em;
+    border-radius: 2px;
+  }
+
+  .pub-card__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: var(--space-2);
+  }
+
+  .pub-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .pub-card__title a:hover {
+    color: var(--color-accent);
+  }
+
+  .pub-card__author {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-bottom: var(--space-3);
+    max-width: none;
+  }
+
+  .pub-card__summary {
+    font-size: 0.93rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    margin-bottom: var(--space-4);
+    max-width: 72ch;
+  }
+
+  .pub-card__footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-top: var(--space-4);
+  }
+
+  .pub-card__links {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+</style>

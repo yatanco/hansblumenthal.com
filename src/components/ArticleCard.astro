@@ -1,0 +1,190 @@
+---
+import LanguageBadge from './LanguageBadge.astro';
+import TopicTag from './TopicTag.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  publication: string;
+  language: 'es' | 'de' | 'en';
+  topics: string[];
+  summary: string;
+  external_url?: string;
+  slug: string;
+  ui_lang: 'es' | 'de';
+  compact?: boolean;
+}
+
+const {
+  title,
+  date,
+  publication,
+  language,
+  topics,
+  summary,
+  external_url,
+  slug,
+  ui_lang,
+  compact = false,
+} = Astro.props;
+
+const locale = ui_lang === 'es' ? 'es-CO' : 'de-DE';
+const dateStr = date.toLocaleDateString(locale, {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const readLabel = ui_lang === 'es'
+  ? `Leer en ${publication}`
+  : `Bei ${publication} lesen`;
+
+const internalHref = ui_lang === 'es'
+  ? `/es/articulos/${slug}/`
+  : `/de/artikel/${slug}/`;
+
+const href = external_url ?? internalHref;
+const isExternal = !!external_url;
+---
+
+<article class:list={['article-card', { 'article-card--compact': compact }]}>
+  <header class="article-card__header">
+    <div class="article-card__meta">
+      <span class="article-card__pub">{publication}</span>
+      <span class="article-card__sep" aria-hidden="true">·</span>
+      <time class="article-card__date" datetime={date.toISOString().split('T')[0]}>{dateStr}</time>
+    </div>
+    <LanguageBadge language={language} />
+  </header>
+
+  <h3 class="article-card__title">
+    <a
+      href={href}
+      {...isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+    >{title}</a>
+  </h3>
+
+  {!compact && (
+    <p class="article-card__summary">{summary}</p>
+  )}
+
+  <footer class="article-card__footer">
+    {topics.length > 0 && (
+      <div class="topics-cluster">
+        {topics.map((topic) => (
+          <TopicTag topic={topic} lang={ui_lang} />
+        ))}
+      </div>
+    )}
+    <a
+      href={href}
+      class="article-card__read-link"
+      {...isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+      aria-label={readLabel}
+    >
+      {readLabel}
+      {isExternal && <span aria-hidden="true"> ↗</span>}
+    </a>
+  </footer>
+</article>
+
+<style>
+  .article-card {
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .article-card:last-child {
+    border-bottom: none;
+  }
+
+  .article-card--compact {
+    padding: var(--space-6) 0;
+  }
+
+  .article-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .article-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .article-card__pub {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--color-accent);
+  }
+
+  .article-card__sep {
+    color: var(--color-border);
+  }
+
+  .article-card__date {
+    color: var(--color-text-muted);
+  }
+
+  .article-card__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: var(--space-3);
+  }
+
+  .article-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .article-card__title a:hover {
+    color: var(--color-accent);
+  }
+
+  .article-card__summary {
+    font-size: 0.93rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    margin-bottom: var(--space-4);
+    max-width: 72ch;
+  }
+
+  .article-card__footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-top: var(--space-4);
+  }
+
+  .article-card__read-link {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s;
+  }
+
+  .article-card__read-link:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+interface Props {
+  language: 'es' | 'de' | 'en';
+}
+
+const { language } = Astro.props;
+
+const labels: Record<string, string> = {
+  es: 'Español',
+  de: 'Deutsch',
+  en: 'English',
+};
+
+const label = labels[language] ?? language;
+---
+
+<span class={`lang-badge lang-badge--${language}`}>{label}</span>
+
+<style>
+  .lang-badge {
+    display: inline-block;
+    padding: 0.15em 0.55em;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .lang-badge--es {
+    background: #ede5d9;
+    color: #7a5230;
+  }
+
+  .lang-badge--de {
+    background: #dde4ee;
+    color: #3a5a8c;
+  }
+
+  .lang-badge--en {
+    background: #ddeade;
+    color: #3a6b3a;
+  }
+</style>

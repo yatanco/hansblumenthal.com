@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = 'https://hansblumenthal.com';
+const contactEmail = 'example@example.com';
+---
+
+<BaseLayout
+  lang="es"
+  title="Contacto — Hans R. Blumenthal"
+  description="Contacto para consultas, entrevistas, conferencias y correcciones de archivo."
+  canonicalURL={`${siteUrl}/es/contacto/`}
+  alternateES={`${siteUrl}/es/contacto/`}
+  alternateDE={`${siteUrl}/de/kontakt/`}
+>
+  <div class="container container--text section">
+    <header class="page-header">
+      <h1 class="page-header__title">Contacto</h1>
+      <p class="page-header__desc">
+        Para consultas relacionadas con el archivo, entrevistas, conferencias o preguntas de derechos.
+      </p>
+    </header>
+
+    <div class="contact-content">
+      <div class="contact-block">
+        <h2>Consultas generales y entrevistas</h2>
+        <p>
+          Para solicitudes de entrevista, comentarios sobre artículos, o consultas de medios
+          relacionadas con la obra y el trabajo de Hans R. Blumenthal:
+        </p>
+        <a href={`mailto:${contactEmail}`} class="contact-email">{contactEmail}</a>
+      </div>
+
+      <div class="contact-block">
+        <h2>Conferencias y participación pública</h2>
+        <p>
+          Para invitaciones a conferencias, paneles, seminarios o eventos académicos y de política
+          pública, incluya en su mensaje el tema, la fecha y el formato del evento.
+        </p>
+        <a href={`mailto:${contactEmail}`} class="contact-email">{contactEmail}</a>
+      </div>
+
+      <div class="contact-block">
+        <h2>Preguntas sobre derechos y republicación</h2>
+        <p>
+          Los artículos publicados en <em>Cambio</em>, <em>Nueva Sociedad</em>, la
+          Friedrich-Ebert-Stiftung y otros medios están sujetos a los derechos de cada
+          publicación. Para consultas sobre republicación, traducción o uso de extractos,
+          contacte directamente a la publicación original o escriba para orientación:
+        </p>
+        <a href={`mailto:${contactEmail}`} class="contact-email">{contactEmail}</a>
+      </div>
+
+      <div class="contact-block">
+        <h2>Correcciones y datos del archivo</h2>
+        <p>
+          Si detecta una fecha incorrecta, un enlace roto, un error en los metadatos
+          o desea aportar materiales al archivo (documentos, fotografías, referencias):
+        </p>
+        <a href={`mailto:${contactEmail}`} class="contact-email">{contactEmail}</a>
+      </div>
+
+      <div class="contact-note">
+        <p>
+          Este sitio es un archivo de referencia. Los artículos enlazan a sus fuentes
+          originales y no se alojan en este servidor salvo cuando los derechos han sido
+          confirmados.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-block {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .contact-block:last-of-type {
+    border-bottom: none;
+  }
+
+  .contact-block h2 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: var(--space-3);
+  }
+
+  .contact-block p {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-accent);
+    padding-bottom: 1px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .contact-email:hover {
+    color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .contact-note {
+    margin-top: var(--space-10);
+    padding: var(--space-5) var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: 2px;
+  }
+
+  .contact-note p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    max-width: none;
+    margin: 0;
+  }
+</style>

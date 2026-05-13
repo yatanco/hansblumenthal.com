@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+const articles = (await getCollection('articles'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const siteUrl = 'https://hansblumenthal.com';
+---
+
+<BaseLayout
+  lang="de"
+  title="Artikel — Hans R. Blumenthal"
+  description="Artikel und Analysen von Hans R. Blumenthal, veröffentlicht in Zeitschriften, Zeitungen und digitalen Medien."
+  canonicalURL={`${siteUrl}/de/artikel/`}
+  alternateES={`${siteUrl}/es/articulos/`}
+  alternateDE={`${siteUrl}/de/artikel/`}
+>
+  <div class="container container--content section">
+    <header class="page-header">
+      <h1 class="page-header__title">Artikel</h1>
+      <p class="page-header__desc">
+        Texte und Analysen, veröffentlicht in Zeitschriften, Zeitungen und digitalen Medien.
+        Die Artikel verlinken auf ihre Originalquellen.
+      </p>
+    </header>
+
+    <div class="articles-list">
+      {articles.map((article) => (
+        <ArticleCard
+          title={article.data.title}
+          date={article.data.date}
+          publication={article.data.publication}
+          language={article.data.language}
+          topics={article.data.topics}
+          summary={article.data.summary}
+          external_url={article.data.external_url}
+          slug={article.id}
+          ui_lang="de"
+        />
+      ))}
+    </div>
+
+    {articles.length === 0 && (
+      <p class="empty-state">Noch keine Artikel verfügbar.</p>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .empty-state {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>

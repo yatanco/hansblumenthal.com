@@ -1,0 +1,229 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+import TopicTag from '../../components/TopicTag.astro';
+
+const allArticles = (await getCollection('articles'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const latestArticles = allArticles.slice(0, 3);
+
+const allPublications = (await getCollection('publications'))
+  .filter(p => p.data.priority === 'high')
+  .sort((a, b) => {
+    const da = a.data.date?.getTime() ?? 0;
+    const db = b.data.date?.getTime() ?? 0;
+    return db - da;
+  });
+
+const featuredPublications = allPublications.slice(0, 3);
+
+const mainTopics = [
+  'Kolumbien',
+  'Deutschland',
+  'Europa',
+  'Demokratie',
+  'Frieden',
+  'Internationale Beziehungen',
+  'Lateinamerika',
+  'Venezuela',
+  'Marokko',
+  'Polen',
+  'Friedrich-Ebert-Stiftung',
+  'ILDIS',
+  'Evolución Caribe',
+  'Nationaler Friedenspreis',
+];
+
+const siteUrl = 'https://hansblumenthal.com';
+---
+
+<BaseLayout
+  lang="de"
+  title="Hans R. Blumenthal — Offizielles Archiv"
+  description="Offizielles Archiv und ausgewählte Schriften von Hans R. Blumenthal, Politikanalyst, Friedensstifter und Autor über Kolumbien, Deutschland, Europa und internationale Beziehungen."
+  canonicalURL={`${siteUrl}/de/`}
+  alternateES={`${siteUrl}/es/`}
+  alternateDE={`${siteUrl}/de/`}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">Offizielles Archiv</p>
+        <h1 class="hero__name">Hans R. Blumenthal</h1>
+        <p class="hero__tagline">Ausgewählte Schriften und Referenzarchiv</p>
+        <p class="hero__description">
+          Politikanalyst, Friedensstifter und Autor über Kolumbien, Deutschland,
+          Europa, Demokratie, Frieden und internationale Beziehungen.
+        </p>
+        <div class="hero__cta">
+          <a href="/de/artikel/" class="btn btn--accent">Artikel ansehen</a>
+          <a href="/de/publikationen/" class="btn btn--ghost">Publikationen ansehen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Articles -->
+  <section class="container section">
+    <p class="section-label">
+      <span>Neueste Artikel</span>
+      <a href="/de/artikel/">Alle anzeigen →</a>
+    </p>
+    <div class="articles-list">
+      {latestArticles.map((article) => (
+        <ArticleCard
+          title={article.data.title}
+          date={article.data.date}
+          publication={article.data.publication}
+          language={article.data.language}
+          topics={article.data.topics}
+          summary={article.data.summary}
+          external_url={article.data.external_url}
+          slug={article.id}
+          ui_lang="de"
+        />
+      ))}
+    </div>
+  </section>
+
+  <hr class="divider container" />
+
+  <!-- Selected Publications -->
+  <section class="container section">
+    <p class="section-label">
+      <span>Ausgewählte Publikationen</span>
+      <a href="/de/publikationen/">Alle anzeigen →</a>
+    </p>
+    <div class="articles-list">
+      {featuredPublications.map((pub) => (
+        <PublicationCard
+          title={pub.data.title}
+          date={pub.data.date}
+          publication={pub.data.publication}
+          author_name={pub.data.author_name}
+          language={pub.data.language}
+          topics={pub.data.topics}
+          summary={pub.data.summary}
+          type={pub.data.type}
+          external_url={pub.data.external_url}
+          pdf_url={pub.data.pdf_url}
+          ui_lang="de"
+        />
+      ))}
+    </div>
+  </section>
+
+  <hr class="divider container" />
+
+  <!-- Main Topics -->
+  <section class="container section--tight">
+    <p class="section-label">
+      <span>Hauptthemen</span>
+      <a href="/de/themen/">Alle anzeigen →</a>
+    </p>
+    <div class="topics-cluster">
+      {mainTopics.map((topic) => (
+        <TopicTag topic={topic} lang="de" />
+      ))}
+    </div>
+  </section>
+
+  <hr class="divider container" />
+
+  <!-- Biography Preview -->
+  <section class="container section--tight bio-preview">
+    <p class="section-label">
+      <span>Über Hans R. Blumenthal</span>
+      <a href="/de/biografie/">Zur Biografie →</a>
+    </p>
+    <div class="bio-preview__content">
+      <p>
+        Hans R. Blumenthal ist ein deutsch-kolumbianischer Politikanalyst und Autor
+        mit jahrzehntelanger Erfahrung in Friedensarbeit, internationalen Beziehungen
+        und politischer Analyse. Er arbeitete viele Jahre für die Friedrich-Ebert-Stiftung
+        (FES) in Lateinamerika, leitete das ILDIS in Venezuela und stand der FESCOL
+        in Kolumbien vor.
+      </p>
+      <p>
+        Er ist Gründer der Fundación Evolución Caribe und war an der Schaffung des
+        Nationalen Friedenspreises Kolumbiens beteiligt. Aktuell veröffentlicht er
+        Analysen zur internationalen Politik u. a. in <em>Cambio</em>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-20);
+    text-align: center;
+  }
+
+  .hero__inner {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .hero__eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-4);
+    max-width: none;
+  }
+
+  .hero__name {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.01em;
+  }
+
+  .hero__tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+    max-width: none;
+  }
+
+  .hero__description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-10);
+    max-width: 52ch;
+    margin-inline: auto;
+  }
+
+  .hero__cta {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .bio-preview__content p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: var(--space-4);
+    max-width: 68ch;
+  }
+
+  .bio-preview__content p:last-child {
+    margin-bottom: 0;
+  }
+</style>
